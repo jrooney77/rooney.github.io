@@ -1,31 +1,178 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>The Rooneys!</title>
-    <link rel="stylesheet" href="./resources/css/index.css">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>The Rooneys!</title>
+  <meta name="description" content="The Rooneys — family highlights, memories, and favorite links."/>
+  <link rel="stylesheet" href="./resources/css/index.css" />
 </head>
 <body>
-    <!-- Banner Section -->
-    <div class="banner">
-        <h1>Welcome to The Rooneys Family Website!</h1>
-        <img id="family-photo" src="./resources/images/IMG_4058.jpeg" alt="">
-        <h2>This is a place to share our family stories and memories.</h2>
-    </div>
+  <!-- Skip link -->
+  <a class="visually-hidden skip-link" href="#main">Skip to content</a>
 
-    <!-- Highlights section-->
-     <div>
-        <h2 class="bold" id="family-highlights">Family Highlights</h2>
-        <ul>
-            <li>item 1</li>
-            <li>item 2</li>
-            <li>item 3</li>
+  <!-- Header -->
+  <header class="site-header" role="banner">
+    <div class="container header-inner">
+      <div class="brand">
+        <h1 class="brand-title">The Rooneys</h1>
+        <p class="tagline">Sharing our stories, one memory at a time.</p>
+      </div>
+
+      <nav class="primary-nav" aria-label="Primary">
+        <ul class="nav-list">
+          <li><a href="#highlights">Highlights</a></li>
+          <li><a href="#memories">Memories</a></li>
+          <li><a href="#bookmarks">Bookmarks</a></li>
         </ul>
+      </nav>
     </div>
 
-    <footer>
-        <p>&copy; 2025 The Rooneys. All rights reserved.</p>
-    </footer>
+    <!-- Hero / Banner -->
+    <section class="banner" aria-labelledby="hero-title">
+      <div class="container banner-inner">
+        <div class="banner-media">
+          <figure class="hero-figure">
+            <img
+              id="family-photo"
+              src="./resources/images/IMG_4058.jpeg"
+              alt="The Rooney family smiling together"
+              loading="eager"
+            />
+            <figcaption class="hero-caption">Welcome to our family website — updated regularly!</figcaption>
+          </figure>
+        </div>
+        <div class="banner-copy">
+          <h2 id="hero-title" class="hero-title">Welcome to The Rooney Family Website!</h2>
+          <p class="hero-sub">This is a place to share our family stories and memories.</p>
+        </div>
+      </div>
+      <div class="banner-wave" aria-hidden="true"></div>
+    </section>
+  </header>
+
+  <!-- Main -->
+  <main id="main">
+    <!-- Highlights -->
+    <section id="highlights" class="section" aria-labelledby="highlights-title">
+      <div class="container">
+        <header class="section-head">
+          <h2 id="highlights-title" class="section-title">Family Highlights</h2>
+          <p class="section-sub">Current moments we love — each with a photo and a short note.</p>
+        </header>
+
+        <div class="grid highlight-grid" role="list">
+          <article class="card highlight-card" role="listitem">
+            <figure class="card-media">
+              <img src="./resources/images/highlights/highlight-01.jpg" alt="Jeff and kids hiking at sunrise" loading="lazy"/>
+            </figure>
+            <div class="card-body">
+              <h3 class="card-title">Trail Sunrise</h3>
+              <p class="card-text">We hit the Ridge Trail before dawn and caught an amazing sunrise. Hot cocoa at the peak was the best part!</p>
+              <p class="meta"><time datetime="2025-08-15">Aug 15, 2025</time> · Phoenix Mountains</p>
+            </div>
+          </article>
+
+          <article class="card highlight-card" role="listitem">
+            <figure class="card-media">
+              <img src="./resources/images/highlights/highlight-02.jpg" alt="Family at a summer BBQ with friends" loading="lazy"/>
+            </figure>
+            <div class="card-body">
+              <h3 class="card-title">Backyard BBQ</h3>
+              <p class="card-text">Burgers, board games, and laughter with friends. The homemade lemonade disappeared in minutes.</p>
+              <p class="meta"><time datetime="2025-08-03">Aug 3, 2025</time> · Home</p>
+            </div>
+          </article>
+
+          <article class="card highlight-card" role="listitem">
+            <figure class="card-media">
+              <img src="./resources/images/highlights/highlight-03.jpg" alt="Art table with sketches and colored pencils" loading="lazy"/>
+            </figure>
+            <div class="card-body">
+              <h3 class="card-title">Sketch &amp; Color</h3>
+              <p class="card-text">Weekend art jam! Everyone picked a theme and created something. We’re framing a few favorites.</p>
+              <p class="meta"><time datetime="2025-07-28">Jul 28, 2025</time> · Kitchen Table Studio</p>
+            </div>
+          </article>
+        </div>
+
+        <p class="see-all">
+          <a class="link-arrow" href="./highlights/index.html" aria-label="See all family highlights">See all highlights</a>
+        </p>
+      </div>
+    </section>
+
+    <!-- Memories -->
+    <section id="memories" class="section section-alt" aria-labelledby="memories-title">
+      <div class="container">
+        <header class="section-head">
+          <h2 id="memories-title" class="section-title">Memories</h2>
+          <p class="section-sub">Browse our memories by category. Each will have its own page.</p>
+        </header>
+
+        <div class="grid memory-grid" role="list">
+          <article class="card memory-tile" role="listitem">
+            <div class="card-body">
+              <h3 class="card-title"><a href="./memories/holidays.html">Holidays</a></h3>
+              <p class="card-text">Festive mornings, dinners, and traditions we revisit every year.</p>
+              <ul class="mini-links">
+                <li><a href="./memories/holidays.html#winter-2024">Winter 2024</a></li>
+                <li><a href="./memories/holidays.html#spring-2025">Spring 2025</a></li>
+              </ul>
+              <p class="see-all"><a class="link-arrow" href="./memories/holidays.html">Open Holidays</a></p>
+            </div>
+          </article>
+
+          <article class="card memory-tile" role="listitem">
+            <div class="card-body">
+              <h3 class="card-title"><a href="./memories/camping.html">Camping</a></h3>
+              <p class="card-text">Tents, stars, and s’mores. Trail notes and favorite camp spots.</p>
+              <ul class="mini-links">
+                <li><a href="./memories/camping.html#pinecrest">Pinecrest Lake</a></li>
+                <li><a href="./memories/camping.html#morrison-ridge">Morrison Ridge</a></li>
+              </ul>
+              <p class="see-all"><a class="link-arrow" href="./memories/camping.html">Open Camping</a></p>
+            </div>
+          </article>
+
+          <article class="card memory-tile" role="listitem">
+            <div class="card-body">
+              <h3 class="card-title"><a href="./memories/birthdays.html">Birthdays</a></h3>
+              <p class="card-text">Cakes, candles, and great wishes through the years.</p>
+              <p class="see-all"><a class="link-arrow" href="./memories/birthdays.html">Open Birthdays</a></p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Bookmarks -->
+    <section id="bookmarks" class="section" aria-labelledby="bookmarks-title">
+      <div class="container">
+        <header class="section-head">
+          <h2 id="bookmarks-title" class="section-title">Family Bookmarks</h2>
+          <p class="section-sub">Quick links we use often. (We’ll fill these in later.)</p>
+        </header>
+
+        <nav aria-label="Commonly used websites">
+          <ul class="grid bookmark-grid">
+            <li class="bookmark-item"><a href="#" target="_blank" rel="noopener">[School Portal]</a></li>
+            <li class="bookmark-item"><a href="#" target="_blank" rel="noopener">[Family Calendar]</a></li>
+            <li class="bookmark-item"><a href="#" target="_blank" rel="noopener">[Photo Storage]</a></li>
+            <li class="bookmark-item"><a href="#" target="_blank" rel="noopener">[Church/Community]</a></li>
+            <li class="bookmark-item"><a href="#" target="_blank" rel="noopener">[Groceries/Shopping]</a></li>
+          </ul>
+        </nav>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer" role="contentinfo">
+    <div class="container footer-inner">
+      <p>&copy; <time datetime="2025">2025</time> The Rooneys. All rights reserved.</p>
+      <p class="last-updated">Last updated: <time datetime="2025-08-26">August 26, 2025</time></p>
+    </div>
+  </footer>
 </body>
 </html>

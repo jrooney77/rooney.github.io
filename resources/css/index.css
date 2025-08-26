@@ -1,24 +1,359 @@
+/* ------------------------------------------------------------
+   The Rooneys — Global Styles
+   Palette: muted blues with soft sage + warm sand accents
+   ------------------------------------------------------------ */
+
+/* CSS Reset (modern, minimal) */
+*,
+*::before,
+*::after { box-sizing: border-box; }
+html:focus-within { scroll-behavior: smooth; }
+html, body { height: 100%; }
+body, h1, h2, h3, h4, p, figure, blockquote, dl, dd { margin: 0; }
+ul[role='list'], ol[role='list'] { list-style: none; margin: 0; padding: 0; }
+img { max-width: 100%; display: block; }
+a { text-decoration: none; }
+
+/* ------------------------------------------------------------
+   Theme
+   ------------------------------------------------------------ */
+:root {
+  /* Base neutrals */
+  --ink: #0e1525;           /* near-black for text */
+  --muted: #49566b;         /* slate */
+  --paper: #f5f7fa;         /* off-white background */
+  --card: #ffffff;          /* card bg */
+
+  /* Muted blue family */
+  --blue-900: #1f3a5f;      /* deep muted blue (brand) */
+  --blue-800: #274060;      /* steel/slate blue */
+  --blue-300: #7aa5d2;      /* soft sky for subtle accents */
+
+  /* Complementary accents */
+  --sage: #8fb8a8;          /* sage green */
+  --sand: #e8d9b5;          /* warm sand */
+  --gold: #d4a373;          /* muted gold for subtle emphasis */
+
+  /* Links & interactive */
+  --link: #2459a6;
+  --link-hover: #1b4786;
+
+  /* Shadows & borders */
+  --ring: 0 0 0 3px rgba(36, 89, 166, 0.25);
+  --shadow-sm: 0 6px 14px rgba(20, 35, 70, 0.08);
+  --shadow-md: 0 12px 28px rgba(20, 35, 70, 0.12);
+  --border: 1px solid rgba(31, 58, 95, 0.12);
+
+  /* Spacing scale */
+  --s-1: 0.25rem;
+  --s-2: 0.5rem;
+  --s-3: 0.75rem;
+  --s-4: 1rem;
+  --s-5: 1.25rem;
+  --s-6: 1.5rem;
+  --s-7: 2rem;
+  --s-8: 3rem;
+  --radius: 16px;
+  --radius-lg: 22px;
+}
+
+/* Typography */
+body {
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol";
+  color: var(--ink);
+  background: linear-gradient(180deg, #f0f4fa 0%, var(--paper) 30%, var(--paper) 100%);
+  line-height: 1.6;
+}
+
+/* Utility: container */
+.container {
+  width: min(1100px, 92vw);
+  margin-inline: auto;
+  padding-inline: var(--s-4);
+}
+
+/* Utility: visually hidden (but focusable for skip) */
+.visually-hidden {
+  position: absolute !important;
+  height: 1px; width: 1px;
+  overflow: hidden; clip: rect(1px, 1px, 1px, 1px);
+  white-space: nowrap; border: 0; padding: 0; margin: -1px;
+}
+.skip-link:focus { 
+  position: fixed !important;
+  inset: var(--s-4) auto auto var(--s-4);
+  height: auto; width: auto; margin: 0; padding: var(--s-3) var(--s-5);
+  background: var(--card); border-radius: 999px; box-shadow: var(--shadow-sm);
+  clip: auto; white-space: normal;
+}
+
+/* ------------------------------------------------------------
+   Header & Nav
+   ------------------------------------------------------------ */
+.site-header {
+  background: linear-gradient(140deg, var(--blue-900), var(--blue-800));
+  color: #eef4ff;
+  position: relative;
+}
+
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-block: var(--s-6);
+  gap: var(--s-6);
+}
+
+.brand-title {
+  font-size: clamp(1.6rem, 2vw + 1rem, 2.2rem);
+  letter-spacing: 0.3px;
+}
+.tagline {
+  color: #cfe0ff;
+  font-size: 0.95rem;
+}
+
+/* Nav */
+.primary-nav .nav-list {
+  display: flex;
+  gap: clamp(var(--s-4), 2vw, var(--s-7));
+  flex-wrap: wrap;
+}
+.primary-nav a {
+  color: #ebf2ff;
+  font-weight: 600;
+  padding: var(--s-2) var(--s-3);
+  border-radius: 10px;
+}
+.primary-nav a:hover,
+.primary-nav a:focus-visible {
+  background: rgba(255,255,255,0.12);
+  outline: none;
+  box-shadow: var(--ring);
+}
+
+/* ------------------------------------------------------------
+   Banner / Hero
+   ------------------------------------------------------------ */
 .banner {
-    background-color: #4d6db8;
-    color: white;
-    margin-top: 75px;
-    text-align: center;
-    padding: 50px 0;
+  position: relative;
+  overflow: hidden;
+  padding-bottom: var(--s-8);
+}
+.banner-inner {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  align-items: center;
+  gap: var(--s-7);
+  padding-block: var(--s-7);
+}
+.hero-figure {
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow-md);
+  border: var(--border);
+}
+.hero-figure img {
+  aspect-ratio: 16/10;
+  width: 100%;
+  object-fit: cover;
+}
+.hero-caption {
+  font-size: 0.9rem;
+  color: #3b577d;
+  background: linear-gradient(0deg, rgba(255,255,255,0.9), rgba(255,255,255,0.95));
+  padding: var(--s-3) var(--s-4);
+}
+.banner-copy .hero-title {
+  color: #eef4ff;
+  font-size: clamp(1.6rem, 2.4vw + 1rem, 2.6rem);
+  margin-bottom: var(--s-3);
+}
+.banner-copy .hero-sub {
+  color: #e2edff;
+  max-width: 38ch;
 }
 
-#family-photo {
-    max-width: 500px;
-    height: auto;
-    border-radius: 10px;
+.banner-wave {
+  position: absolute; inset: auto 0 0 0;
+  height: 32px;
+  background:
+    radial-gradient(30px 20px at 20px -10px, rgba(255,255,255,0.5), transparent 60%),
+    linear-gradient(0deg, var(--paper), var(--paper));
 }
 
-#family-highlights {
-    color: rgb(28, 63, 218);
-    font-size: 75px;
-    margin-top: 50px;
-    text-align: left;
+/* ------------------------------------------------------------
+   Sections
+   ------------------------------------------------------------ */
+.section {
+  padding-block: var(--s-8);
+}
+.section-alt {
+  background:
+    linear-gradient(180deg, rgba(39,64,96,0.06), rgba(39,64,96,0.02));
+}
+.section-head {
+  margin-bottom: var(--s-6);
+}
+.section-title {
+  font-size: clamp(1.3rem, 1.2vw + 1rem, 1.8rem);
+  color: var(--blue-900);
+}
+.section-sub {
+  color: var(--muted);
+  margin-top: var(--s-2);
 }
 
-.bold {
-    font-weight: bold;
+/* ------------------------------------------------------------
+   Grids & Cards
+   ------------------------------------------------------------ */
+.grid {
+  display: grid;
+  gap: var(--s-6);
+}
+.highlight-grid {
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+}
+.memory-grid {
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+}
+.bookmark-grid {
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  list-style: none;
+  padding: 0;
+}
+
+/* Card base */
+.card {
+  background: var(--card);
+  border-radius: var(--radius);
+  border: var(--border);
+  box-shadow: var(--shadow-sm);
+  overflow: hidden;
+  transition: transform 200ms ease, box-shadow 200ms ease;
+}
+.card:hover,
+.card:focus-within {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+}
+
+/* Card pieces */
+.card-media img {
+  width: 100%;
+  height: 190px;
+  object-fit: cover;
+}
+.card-body {
+  padding: var(--s-5);
+}
+.card-title {
+  font-size: 1.1rem;
+  color: var(--blue-900);
+  margin-bottom: var(--s-2);
+}
+.card-text {
+  color: var(--ink);
+}
+
+/* Highlight meta row */
+.meta {
+  color: var(--muted);
+  margin-top: var(--s-3);
+  font-size: 0.95rem;
+}
+
+/* Memory tile accents */
+.memory-tile {
+  position: relative;
+  isolation: isolate;
+  background:
+    linear-gradient(180deg, rgba(143,184,168,0.1), rgba(232,217,181,0.12)) border-box;
+}
+.memory-tile .card-title a {
+  color: var(--blue-900);
+}
+.memory-tile .card-title a:hover { text-decoration: underline; }
+.mini-links {
+  display: flex; gap: var(--s-4); flex-wrap: wrap;
+  margin-top: var(--s-3);
+  padding-left: 0;
+}
+.mini-links li { list-style: none; }
+.mini-links a {
+  font-size: 0.95rem;
+  color: var(--link);
+}
+.mini-links a:hover { color: var(--link-hover); text-decoration: underline; }
+
+/* Bookmarks */
+.bookmark-item {
+  list-style: none;
+  border: var(--border);
+  background: #fff;
+  border-radius: 12px;
+  padding: var(--s-5);
+  box-shadow: var(--shadow-sm);
+}
+.bookmark-item a {
+  color: var(--blue-900);
+  font-weight: 600;
+}
+.bookmark-item a:hover {
+  color: var(--link);
+  text-decoration: underline;
+}
+
+/* See all links */
+.see-all {
+  margin-top: var(--s-6);
+}
+.link-arrow {
+  color: var(--link);
+  font-weight: 700;
+  display: inline-flex; gap: 0.5ch; align-items: center;
+}
+.link-arrow::after {
+  content: "→";
+  transition: transform 180ms ease;
+}
+.link-arrow:hover::after { transform: translateX(2px); }
+
+/* ------------------------------------------------------------
+   Footer
+   ------------------------------------------------------------ */
+.site-footer {
+  background: #0f233c;
+  color: #d9e6ff;
+}
+.footer-inner {
+  padding-block: var(--s-7);
+  display: flex; gap: var(--s-6);
+  align-items: center; justify-content: space-between;
+}
+.last-updated { color: #a9c0e8; }
+
+/* ------------------------------------------------------------
+   Focus styles & reductions
+   ------------------------------------------------------------ */
+a, button, [tabindex]:not([tabindex="-1"]) {
+  outline: none;
+}
+:focus-visible {
+  box-shadow: var(--ring);
+  border-radius: 8px;
+}
+
+/* Respect reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; animation: none !important; }
+}
+
+/* ------------------------------------------------------------
+   Responsive
+   ------------------------------------------------------------ */
+@media (max-width: 900px) {
+  .banner-inner { grid-template-columns: 1fr; }
+  .header-inner { flex-direction: column; align-items: flex-start; }
+  .primary-nav .nav-list { gap: var(--s-4); }
 }
